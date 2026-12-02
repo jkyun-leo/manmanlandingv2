@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>만만마켓 지점 찾기</title>
+<meta name="description" content="가까운 만만마켓 지점을 찾고 카카오톡방에 입장하세요.">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#191F28;text-decoration:none}a:hover{color:#000}
+.st-input:focus{outline:2px solid #191F28;outline-offset:2px}
+@media (max-width:760px){.st-h1{font-size:34px !important}}
+</style>
+</head>
+<body>
+<div style="min-height: 100vh; background: #FFFFFF; color: #191F28; font-family: 'Noto Sans KR', system-ui, sans-serif; word-break: keep-all">
+
+<header style="position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 6vw; background: rgba(255,255,255,0.94); border-bottom: 1px solid #F2F4F6">
+<a href="index.html" style="display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 20px">
+<img src="assets/logo.png" alt="만만마켓" style="height: 32px; width: auto; display: block"></a>
+<a href="index.html" style="display: flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 10px; background: #F2F4F6; font-size: 14px; font-weight: 700">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"></path></svg>만만마켓 소개로</a>
+</header>
+
+<main style="max-width: 1200px; margin: 0 auto; padding: 56px 6vw 96px; display: flex; flex-direction: column; gap: 32px">
+
+<div style="display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 16px; font-weight: 700; color: #C2410C">지점 찾기</span>
+<h1 class="st-h1" style="margin: 0; font-size: 48px; line-height: 1.3; font-weight: 800; letter-spacing: -0.02em">가까운 만만마켓을<br>찾아보세요</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4E5968">우리 동네 지점의 카카오톡방에 들어가면 공구 소식을 받고 바로 주문할 수 있어요. 주문한 상품은 지점에서 픽업해요.</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 16px; padding: 24px; border-radius: 24px; background: #F9FAFB">
+<label for="st-q" style="font-size: 15px; font-weight: 700">지점명이나 동네로 검색</label>
+<div style="position: relative">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B7684" stroke-width="2" style="position: absolute; left: 18px; top: 50%; transform: translateY(-50%)"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<input id="st-q" class="st-input" type="search" placeholder="예: 마포, 송파, 수지" style="width: 100%; box-sizing: border-box; height: 56px; padding: 0 18px 0 50px; border-radius: 14px; border: 1px solid #E5E8EB; background: #FFFFFF; font-size: 17px; font-family: inherit; color: #191F28">
+</div>
+<div role="group" aria-label="지역 선택" style="display: flex; flex-wrap: wrap; gap: 8px">
+<span id="st-tabs" style="display: contents"></span>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px">
+<p id="st-count" style="margin: 0; font-size: 17px; font-weight: 700"></p>
+<p style="margin: 0; font-size: 14px; color: #6B7684">카카오톡방은 새 창으로 열려요.</p>
+</div>
+
+<ul id="st-list" style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px"></ul>
+
+
+<div id="st-empty" hidden style="padding: 56px 24px; border-radius: 24px; background: #F9FAFB; text-align: center; display: flex; flex-direction: column; gap: 8px; align-items: center">
+<strong style="font-size: 18px">검색 결과가 없어요</strong>
+<p style="margin: 0; font-size: 15px; color: #4E5968">다른 지점명이나 동네 이름으로 검색해 보세요.</p>
+<button type="button" id="st-reset" style="margin-top: 8px; padding: 12px 18px; border-radius: 12px; border: 0; background: #191F28; color: #FFFFFF; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer">전체 지점 보기</button>
+</div>
+
+
+</main>
+</div>
+<script>
+var MM_STORES=`경기|안양시 동안구|평촌 어바인퍼스트점|경기 안양시 동안구 경수대로 579 상가1동 1층 102호|gRYDwI2h
+서울|은평구|녹번 이편한세상캐슬점|서울 은평구 은평로 220 상가A동 106호|g2HZ9Q8h
+서울|송파구|가락 쌍용1차아파트점|서울 송파구 동남로 189 쌍용프라자 1층 106호|gNqwRudi
+서울|동대문구|전농 래미안크레시티점|서울 동대문구 답십리로 77 1층 103호|gCuMfBji
+서울|강서구|마곡 엠밸리점|서울 강서구 마곡중앙1로 14 1층 101호|gAXecBji
+서울|송파구|문정 올림픽훼밀리점|서울 송파구 중대로 24 오륜상가 2상가 114호|gXmH2Yji
+서울|동작구|상도 힐스테이트점|서울 동작구 상도로 346-1 상가 3동 102호|g7WZ2Ski
+경기|안양시 만안구|안양 메가트리아점|경기 안양시 만안구 안양천서로 177 상가 2동 제1층 제2호|gQsjwBoi
+경기|파주시|운정 초롱꽃마을점|경기 파주시 양지로 112 상가동 제1층 107-1호|gctGnuqi
+서울|마포구|마포 프레스티지자이점|서울 마포구 숭문길 143 1층|gYvsuQri
+경기|용인시 수지구|수지 이편한세상점|경기 용인시 수지구 포은대로313번길 7-10 125동 103호|gBQzwBoi
+경기|과천시|과천 자이아파트점|경기 과천시 별양로 142 과천자이상가 1층 101호|gwE0JQri
+서울|강동구|올림픽파크포레온점|서울 강동구 양재대로 1360 지하1층 111호|gHPYwBoi
+서울|송파구|올림픽선수촌점|서울 송파구 양재대로 1222 올림픽프라자 상가 90호|g0qDYRui
+서울|강북구|미아 뉴타운래미안트리베라점|서울 강북구 삼양로19길 25 래미안트리베라 1차 108동 상가8호|gg8vFOwi
+경기|고양시 일산동구|식사 위시티자이점|경기 고양시 일산동구 위시티2로11번길 45 위시티자이주상복합상가 117-2호|gE1ypPwi
+서울|동대문구|이문 래미안라그란데점|서울 동대문구 이문로35길 12 래미안라그란데 B동 104호|gY8NHOwi
+경기|고양시 덕양구|행신 샘터마을점|경기 고양시 덕양구 충장로 118-54 부활교육센타 106호|gU69JVxi
+서울|강동구|상일 고덕아르테온점|서울 강동구 고덕로 390 고덕 아르테온 상가 1동 113호|gHVJ4Owi
+서울|강동구|암사 프라이어팰리스점|서울 강동구 고덕로 140 암사 프라이어팰리스 상가 104호|g2qXmEyi
+서울|서초구|잠원 메이플자이점|서울 서초구 잠원로4길 50 지하1층 서관 B103호|g4A4mfBi
+서울|중랑구|신내 봉화산역점|서울 중랑구 신내로 225 디아뜨갤러리 제1층 124호|gm86CZBi
+서울|관악구|봉천 서희스타힐스점|서울 관악구 청림3길 10 101동 101호|gR0wyZDi
+서울|양천구|신목점|서울 양천구 목동중앙로 97 1층|gB6b77Di
+경기|파주시|문산 선유점|경기 파주시 문산읍 독서울1길 39 107호|g2aslnFi
+경기|시흥시|배곧 한라비발디점|경기 시흥시 배곧1로 27-15 한라비발디캠퍼스상가1동 106호|gd4Trh7h
+서울|양천구|목동 신정점|서울 양천구 중앙로32길 61 110호|gwfsH2Gi
+경기|안양시 만안구|안양 어반포레점|경기 안양시 만안구 냉천로 128 1층 2호|gTZVLHJi
+경기|용인시 수지구|광교 상현역점|경기 용인시 수지구 광교중앙로295번길 13 비동 1층 112호|glyLuRLi
+경기||용인 한숲시티점||gi9ueini
+서울||잠실 장미아파트점||gpTwW2Ni
+서울||왕십리 센트라스점||g8KnDNOi
+경기||평택 용죽점||gtQ3MYOi
+경기|용인시 수지구|수지 신봉점|경기 용인시 수지구 신봉2로 3 1층 108호|g8QPOYOi
+서울|강남구|개포 디에이치퍼스티어아이파크점|서울 강남구 개포로 310 상가4동 103호 (139동 앞 상가 1층)|gqxVU2Ri
+서울|마포구|마포 래미안푸르지오점|서울 마포구 마포대로 195 마래푸 4단지상가 407동 143호|g7smwEUi
+경기||양주 회천신도시점||gYoWbNUi
+서울|마포구|마포역점|서울 마포구 마포대로 33 지층 130호|gpF49MUi
+경기|하남시|감일 마크베르점|경기 하남시 감일중앙로 80 제판매시설동 1층 1095호|g0vebNUi
+경기|과천시|과천 래미안슈르점|경기 과천시 별양로 28 래미안슈르 상가 A동 1층 1011호|gJ3EcNUi
+서울||당산 센트럴아이파크점||gFXiakXi
+경기||장자 호수공원역점||g6Wa8nVi
+경기||수지 동천점||g0cG9jXi
+서울||송파 헬리오시티점||gxNmDkZi`.split('\n').map(function(line){
+  var p=line.split('|'),sido=p[0],gu=p[1],name=p[2],addr=p[3],code=p[4];
+  return {sido:sido,name:name,area:gu?sido+' · '+gu:sido,addr:addr||'방문 위치는 카카오톡방 안내를 확인해 주세요.',href:'https://open.kakao.com/o/'+code,aria:name+' 카카오톡방 입장 (새 창)',hay:(name+' '+gu+' '+addr+' '+sido).replace(/\s+/g,'')};
+});
+function esc(v){return String(v).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+(function(){
+  var region='전체',q='';
+  var input=document.getElementById('st-q'),tabsEl=document.getElementById('st-tabs'),list=document.getElementById('st-list'),count=document.getElementById('st-count'),empty=document.getElementById('st-empty');
+  var base='height: 44px; padding: 0 18px; border-radius: 999px; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer; ';
+  function render(){
+    var qq=q.replace(/\s+/g,'');
+    var rows=MM_STORES.filter(function(s){return (region==='전체'||s.sido===region)&&(!qq||s.hay.indexOf(qq)>-1);});
+    tabsEl.innerHTML=['전체','서울','경기'].map(function(l){
+      var n=l==='전체'?MM_STORES.length:MM_STORES.filter(function(s){return s.sido===l;}).length,on=l===region;
+      return '<button type="button" data-r="'+l+'" aria-pressed="'+on+'" style="'+base+(on?'border: 0; background: #191F28; color: #FFFFFF':'border: 1px solid #E5E8EB; background: #FFFFFF; color: #333D4B')+'">'+l+' '+n+'</button>';
+    }).join('');
+    count.textContent=region+' '+rows.length+'개 지점';
+    list.innerHTML=rows.map(function(s){return `<li style="display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: 20px; border: 1px solid #E5E8EB; background: #FFFFFF">
+<span style="align-self: flex-start; padding: 5px 10px; border-radius: 999px; background: #F2F4F6; font-size: 13px; font-weight: 500; color: #4E5968">${esc(s.area)}</span>
+<strong style="font-size: 20px; line-height: 1.4">${esc(s.name)}</strong>
+<p style="margin: 0; flex-grow: 1; font-size: 15px; line-height: 1.55; color: #4E5968">${esc(s.addr)}</p>
+<a href="${esc(s.href)}" target="_blank" rel="noopener" aria-label="${esc(s.aria)}" style="margin-top: 6px; display: flex; align-items: center; justify-content: center; gap: 8px; height: 48px; border-radius: 12px; background: #FEE500; color: #191919; font-size: 15px; font-weight: 700">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="#191919"><path d="M12 4C6.9 4 3 7.1 3 11c0 2.5 1.6 4.6 4.1 5.9l-.9 3.3c-.1.3.3.6.6.4l3.9-2.6c.4 0 .8.1 1.3.1 5.1 0 9-3.1 9-7s-3.9-7.1-9-7.1z"></path></svg>
+카카오톡방 입장</a>
+</li>`;}).join('');
+    list.hidden=!rows.length; empty.hidden=!!rows.length;
+  }
+  tabsEl.addEventListener('click',function(e){var b=e.target.closest('button[data-r]');if(b){region=b.getAttribute('data-r');render();}});
+  input.addEventListener('input',function(){q=input.value;render();});
+  document.getElementById('st-reset').addEventListener('click',function(){q='';input.value='';region='전체';render();});
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>만만마켓 | 우리 동네 공구 마켓</title>
+<meta name="description" content="카톡으로 주문하고 집 앞에서 픽업하는 우리 동네 공구 마켓, 만만마켓">
+<meta property="og:title" content="만만마켓 | 우리 동네 공구 마켓">
+<meta property="og:description" content="카톡으로 주문하고 집 앞에서 픽업하는 우리 동네 공구 마켓, 만만마켓">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#191F28;text-decoration:none}a:hover{color:#000}
+.mm-scroll::-webkit-scrollbar{display:none}
+.mm-layer{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transition:opacity .35s ease}
+.mm-cycle{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;animation:mmCut 6s linear infinite}
+.mm-cycle.d2{animation-delay:1.5s}.mm-cycle.d3{animation-delay:3s}.mm-cycle.d4{animation-delay:4.5s}
+@keyframes mmCut{0%,24.9%{opacity:1}25%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.mm-cycle{animation:none}.mm-cycle.d1{opacity:1}.mm-layer{transition:none}}
+@media (max-width:760px){.mm-nav,.mm-ind{display:none !important}.mm-h1{font-size:40px !important}.mm-h2{font-size:32px !important}.mm-stage{height:34vh !important}}
+.mm-bar{display:block;height:2px;border-radius:2px;transition:all .2s;width:14px;background:#C9CED6}
+.mm-bar.on{width:24px;background:#191F28}
+.mm-step-title{display:block;font-size:22px;line-height:1.4;font-weight:700;transition:color .2s;color:#B0B8C1}
+.mm-step.on .mm-step-title{color:#191F28}
+.mm-step-body{display:none}.mm-step.on .mm-step-body{display:block}
+</style>
+</head>
+<body>
+<div style="position: relative; height: 100vh; min-height: 560px; overflow: hidden; background: #FFFFFF; color: #191F28; font-family: 'Noto Sans KR', system-ui, sans-serif; word-break: keep-all">
+
+<header style="position: absolute; top: 0; left: 0; right: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 18px 6vw; background: rgba(255,255,255,0.92); backdrop-filter: blur(8px)">
+<a href="#s1" style="display: flex; align-items: center"><img src="assets/logo.png" alt="만만마켓" style="height: 32px; width: auto; display: block"></a>
+<nav class="mm-nav" style="display: flex; gap: 36px; font-size: 15px; font-weight: 500">
+<a href="#s2">만만마켓 소개</a><a href="#st1">공구 이용 방법</a><a href="stores.html">지점 찾기</a>
+</nav>
+<a href="https://biz.manmanmarket.com/" target="_blank" rel="noopener" style="padding: 10px 16px; border-radius: 10px; background: #F2F4F6; font-size: 14px; font-weight: 700">가맹 문의</a>
+</header>
+
+<nav class="mm-ind" aria-label="화면 이동" style="position: absolute; left: 24px; top: 50%; transform: translateY(-50%); z-index: 10; display: flex; flex-direction: column; gap: 6px">
+<a href="#s1" aria-label="1. 소개" style="display: flex; align-items: center; height: 10px"><span class="mm-bar"></span></a>
+<a href="#s2" aria-label="2. 만만마켓은" style="display: flex; align-items: center; height: 10px"><span class="mm-bar"></span></a>
+<a href="#st1" aria-label="3. 카톡방 입장하기" style="display: flex; align-items: center; height: 10px"><span class="mm-bar"></span></a>
+<a href="#st2" aria-label="4. 공구 고르기" style="display: flex; align-items: center; height: 10px"><span class="mm-bar"></span></a>
+<a href="#st3" aria-label="5. 제품 픽업하기" style="display: flex; align-items: center; height: 10px"><span class="mm-bar"></span></a>
+<a href="#st4" aria-label="6. 상시 판매" style="display: flex; align-items: center; height: 10px"><span class="mm-bar"></span></a>
+<a href="#s7" aria-label="7. 시작하기" style="display: flex; align-items: center; height: 10px"><span class="mm-bar"></span></a>
+
+</nav>
+
+<div class="mm-scroll" id="mm-scroll" style="position: absolute; inset: 0; overflow-y: auto; scroll-snap-type: y mandatory; scroll-behavior: smooth; scrollbar-width: none">
+
+<section id="s1" style="height: 100%; scroll-snap-align: start; box-sizing: border-box; padding: 96px 6vw 40px; display: flex; align-items: center; justify-content: center">
+<div style="width: 100%; max-width: 1200px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
+<div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<span style="align-self: flex-start; padding: 8px 14px; border-radius: 999px; background: #FFF1E8; color: #C2410C; font-size: 15px; font-weight: 700">No.1 공구 마켓 만만 마켓</span>
+<h1 class="mm-h1" style="margin: 0; font-size: 64px; line-height: 1.25; font-weight: 800; letter-spacing: -0.02em">만족스러운 제품을<br>만만한 가격에!</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #4E5968">카톡으로 주문하고 집 앞에서 픽업하는<br>우리 동네 공구 마켓, 만만 마켓</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px">
+<a href="#st1" style="padding: 16px 24px; border-radius: 14px; background: #191F28; color: #FFFFFF; font-size: 16px; font-weight: 700">공구는 어떻게 하나요?</a>
+</div>
+</div>
+<div style="flex: 1 1 480px; min-width: 0; height: min(68vh, 620px); display: flex; align-items: center; justify-content: center"><img src="assets/hero-bag.webp" alt="식료품이 가득 담긴 종이봉투" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block"></div>
+</div>
+</section>
+
+<section id="s2" style="height: 100%; scroll-snap-align: start; box-sizing: border-box; padding: 112px 6vw 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 20px">
+<p style="margin: 0; font-size: 17px; font-weight: 700; color: #6B7684">공구 마켓이 뭐에요?</p>
+<h2 class="mm-h1" style="margin: 0; font-size: 64px; line-height: 1.25; font-weight: 800; letter-spacing: -0.02em">같이 사면<br>더 만만해지는 가격</h2>
+<p style="margin: 0; max-width: 680px; font-size: 19px; line-height: 1.6; color: #4E5968">식재료부터 밀키트, 반찬, 생활 용품까지.<br>매일 매일 올라오는 다양한 공구 상품을 최소 주문 개수나 금액 제한 없이 특가로 구매해요.<br>주문한 상품은 우리 집 앞 만만마켓 매장에서 픽업해요.</p>
+<div aria-hidden="true" style="width: 100%; max-width: 1100px; display: flex; justify-content: center; align-items: flex-end; gap: 2vw; padding-top: 16px">
+<img src="assets/tteok.webp" alt="" style="height: min(22vh, 200px); width: auto; display: block">
+<img src="assets/muscat.webp" alt="" style="height: min(22vh, 200px); width: auto; display: block">
+<img src="assets/galbi.webp" alt="" style="height: min(22vh, 200px); width: auto; display: block">
+<img src="assets/mango.webp" alt="" style="height: min(22vh, 200px); width: auto; display: block">
+<img src="assets/vest.webp" alt="" style="height: min(22vh, 200px); width: auto; display: block">
+</div>
+</section>
+
+<div style="position: relative; height: 400%">
+<div id="st1" style="position: absolute; left: 0; right: 0; top: 0; height: 25%; scroll-snap-align: start"></div>
+<div id="st2" style="position: absolute; left: 0; right: 0; top: 25%; height: 25%; scroll-snap-align: start"></div>
+<div id="st3" style="position: absolute; left: 0; right: 0; top: 50%; height: 25%; scroll-snap-align: start"></div>
+<div id="st4" style="position: absolute; left: 0; right: 0; top: 75%; height: 25%; scroll-snap-align: start"></div>
+<div style="position: sticky; top: 0; height: 25%; box-sizing: border-box; padding: 96px 6vw 32px; display: flex; align-items: center; justify-content: center">
+<div style="width: 100%; max-width: 1200px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column">
+<h2 class="mm-h2" style="margin: 0 0 32px; font-size: 52px; line-height: 1.3; font-weight: 800; letter-spacing: -0.02em">만만마켓 공구,<br>이렇게 이용해요</h2>
+<div class="mm-step" data-label="만만마켓 로고가 띄워진 휴대폰과 노란 말풍선" style="border-top: 1px solid #E5E8EB; padding: 18px 0">
+<a class="mm-step-title" href="#st1">STEP 1  모든 상품과 주문은 카톡으로</a>
+<div class="mm-step-body"><p style="margin: 10px 0 0; font-size: 17px; line-height: 1.65; color: #4E5968; white-space: pre-line">우리 집과 가장 가까운 만만마켓 지점을 찾고
+카톡방에 입장해요.
+모든 공구 상품과 주문은 카톡 메시지 하나면 해결돼요.</p><a href="stores.html" style="margin-top: 16px; display: inline-flex; align-items: center; gap: 10px; padding: 8px 8px 8px 18px; border-radius: 999px; background: #F2F4F6; font-size: 15px; font-weight: 700">가까운 지점 찾기<span aria-hidden="true" style="width: 26px; height: 26px; border-radius: 50%; background: #191F28; display: flex; align-items: center; justify-content: center"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a></div>
+</div>
+<div class="mm-step" data-label="공구 상품: 요거트 크림떡, 샤인머스캣, 한우 갈비살, 김장 조끼" style="border-top: 1px solid #E5E8EB; padding: 18px 0">
+<a class="mm-step-title" href="#st2">STEP 2  매일 새로운 공구가 열려요</a>
+<div class="mm-step-body"><p style="margin: 10px 0 0; font-size: 17px; line-height: 1.65; color: #4E5968; white-space: pre-line">샤인머스캣, 한우 갈비살, 장아찌, 절인 배추, 요거트 크림떡, 김장 조끼.
+매일 매일 다양한 상품이 특가로 준비돼요.
+맘에 드는 제품을 고르고 카톡으로 주문해요.</p></div>
+</div>
+<div class="mm-step" data-label="만만마켓 로고가 인쇄된 흰 비닐봉투" style="border-top: 1px solid #E5E8EB; padding: 18px 0">
+<a class="mm-step-title" href="#st3">STEP 3  주문한 상품은 매장에서 픽업</a>
+<div class="mm-step-body"><p style="margin: 10px 0 0; font-size: 17px; line-height: 1.65; color: #4E5968; white-space: pre-line">내가 주문한 공구 상품은 다음 날 매장으로 도착해요.
+매장에 가서 상품을 찾아 가면 끝!</p></div>
+</div>
+<div class="mm-step" data-label="망사 포장재를 씌운 노란 망고와 애플망고" style="border-top: 1px solid #E5E8EB; padding: 18px 0">
+<a class="mm-step-title" href="#st4">STEP 4  백화점 식품관 과일을 집 앞에서, 언제든지</a>
+<div class="mm-step-body"><p style="margin: 10px 0 0; font-size: 17px; line-height: 1.65; color: #4E5968; white-space: pre-line">늘 미리 주문하지 않아도 괜찮아요.
+만만마켓 매장에는 백화점 식품관에 유통되는 최상급 과일과
+각종 식품들이 항상 준비되어 있어요.</p></div>
+</div>
+
+<div style="border-top: 1px solid #E5E8EB"></div>
+</div>
+<div class="mm-stage" role="img" aria-label="만만마켓 로고가 띄워진 휴대폰과 노란 말풍선" id="mm-stage" style="flex: 1 1 480px; min-width: 0; height: min(74vh, 680px); position: relative">
+<div class="mm-layer" data-layer="1" style="opacity:1;pointer-events:none"><img src="assets/step1-phone.webp" alt="" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block"></div>
+<div class="mm-layer" data-layer="2" style="opacity:0;pointer-events:none">
+<div class="mm-cycle d1"><img src="assets/tteok.webp" alt="" style="max-width: 82%; max-height: 82%; object-fit: contain; display: block"></div>
+<div class="mm-cycle d2"><img src="assets/muscat.webp" alt="" style="max-width: 82%; max-height: 82%; object-fit: contain; display: block"></div>
+<div class="mm-cycle d3"><img src="assets/galbi.webp" alt="" style="max-width: 82%; max-height: 82%; object-fit: contain; display: block"></div>
+<div class="mm-cycle d4"><img src="assets/vest.webp" alt="" style="max-width: 82%; max-height: 82%; object-fit: contain; display: block"></div>
+</div>
+<div class="mm-layer" data-layer="3" style="opacity:0;pointer-events:none"><img src="assets/step3-bag.webp" alt="" style="max-width: 88%; max-height: 88%; object-fit: contain; display: block"></div>
+<div class="mm-layer" data-layer="4" style="opacity:0;pointer-events:none"><img src="assets/mango.webp" alt="" style="max-width: 82%; max-height: 82%; object-fit: contain; display: block"></div>
+</div>
+</div>
+</div>
+</div>
+
+<section id="s7" style="height: 100%; scroll-snap-align: start; box-sizing: border-box; padding: 96px 6vw 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 32px; background: #31529F; color: #FFFFFF">
+<h2 class="mm-h1" style="margin: 0; font-size: 64px; line-height: 1.25; font-weight: 800; letter-spacing: -0.02em">이제 첫 공구에<br>참여해 볼까요?</h2>
+<a href="stores.html" style="display: inline-flex; align-items: center; gap: 10px; padding: 10px 10px 10px 22px; border-radius: 999px; background: #FFFFFF; color: #191F28; font-size: 17px; font-weight: 700">가까운 지점 찾아 보기<span aria-hidden="true" style="width: 30px; height: 30px; border-radius: 50%; background: #31529F; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
+</section>
+
+</div>
+</div>
+<script>
+(function(){
+  var sc=document.getElementById('mm-scroll');
+  var bars=document.querySelectorAll('.mm-bar');
+  var steps=document.querySelectorAll('.mm-step');
+  var layers=document.querySelectorAll('[data-layer]');
+  var stage=document.getElementById('mm-stage');
+  var cur=-1;
+  function update(){
+    var i=Math.round(sc.scrollTop/Math.max(sc.clientHeight,1));
+    if(i===cur)return; cur=i;
+    bars.forEach(function(b,k){b.classList.toggle('on',k===i);});
+    var s=Math.min(3,Math.max(0,i-2));
+    steps.forEach(function(el,k){el.classList.toggle('on',k===s); var t=el.querySelector('.mm-step-title'); if(k===s)t.setAttribute('aria-current','step'); else t.removeAttribute('aria-current');});
+    layers.forEach(function(el){el.style.opacity=(+el.getAttribute('data-layer')===s+1)?1:0;});
+    stage.setAttribute('aria-label',steps[s].getAttribute('data-label'));
+  }
+  sc.addEventListener('scroll',update,{passive:true});
+  window.addEventListener('resize',function(){cur=-1;update();});
+  update();
+})();
+</script>
+</body>
+</html>
