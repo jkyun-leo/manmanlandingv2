@@ -175,7 +175,7 @@ function esc(v){return String(v).replace(/[&<>"]/g,function(c){return {'&':'&amp
     });
     pins[s.i]=m;
   }
-  function fitTo(points){if(!points.length)return;var b=new naver.maps.LatLngBounds(points[0],points[0]);points.forEach(function(p){b.extend(p);});map.fitBounds(b,{top:40,right:40,bottom:40,left:40});}
+  function fitTo(points){if(!points.length)return;var la=points.map(function(p){return p.lat();}),lo=points.map(function(p){return p.lng();});var b=new naver.maps.LatLngBounds(new naver.maps.LatLng(Math.min.apply(0,la),Math.min.apply(0,lo)),new naver.maps.LatLng(Math.max.apply(0,la),Math.max.apply(0,lo)));map.fitBounds(b,{top:48,right:48,bottom:48,left:48});}
   function geocodeAll(){
     var cache={};try{cache=JSON.parse(localStorage.getItem('mm-geo-v1')||'{}');}catch(e){}
     var todo=MM_STORES.filter(function(s){return s.raw;}),k=0;
