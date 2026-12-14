@@ -198,7 +198,7 @@ function esc(v){return String(v).replace(/[&<>"]/g,function(c){return {'&':'&amp
     map=new naver.maps.Map('st-map',{center:new naver.maps.LatLng(37.5,127.0),zoom:10,zoomControl:true,zoomControlOptions:{position:naver.maps.Position.TOP_RIGHT},scaleControl:false,mapDataControl:false});
     iw=new naver.maps.InfoWindow({borderWidth:0,backgroundColor:'#FFFFFF',anchorSize:new naver.maps.Size(12,10),pixelOffset:new naver.maps.Point(0,-8)});
     naver.maps.Event.addListener(map,'click',function(){iw.close();});
-    geocodeAll();
+    var tries=0;(function waitGeo(){if(naver.maps.Service&&naver.maps.Service.geocode){geocodeAll();}else if(tries++<100){setTimeout(waitGeo,100);}else{say('지점 위치를 불러오지 못했어요. 아래 목록에서 찾아 주세요.');}})();
   }
   document.getElementById('st-locate').addEventListener('click',function(){
     if(!navigator.geolocation){say('이 브라우저에서는 위치 확인을 지원하지 않아요. 검색으로 찾아 주세요.');return;}
