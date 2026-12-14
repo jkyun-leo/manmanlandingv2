@@ -127,7 +127,7 @@ var MM_STORES=`경기|안양시 동안구|평촌 어바인퍼스트점|경기 �
   var p=line.split('|'),sido=p[0],gu=p[1],name=p[2],addr=p[3],code=p[4];
   return {sido:sido,name:name,raw:addr||'',area:gu?sido+' · '+gu:sido,addr:addr||'방문 위치는 카카오톡방 안내를 확인해 주세요.',href:'https://open.kakao.com/o/'+code,aria:name+' 카카오톡방 입장 (새 창)',hay:(name+' '+gu+' '+addr+' '+sido).replace(/\s+/g,'')};
 });
-var NAVER_CLIENT_ID=''; // 네이버 클라우드 Maps Client ID (Dynamic Map + Geocoding)
+var NAVER_CLIENT_ID='wedwdgp0wr'; // 네이버 클라우드 Maps Client ID (Dynamic Map + Geocoding)
 MM_STORES.forEach(function(s,i){s.i=i;});
 function esc(v){return String(v).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 (function(){
