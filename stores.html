@@ -28,7 +28,7 @@ a{color:#191F28;text-decoration:none}a:hover{color:#000}
 
 <header style="position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 6vw; background: rgba(255,255,255,0.94); border-bottom: 1px solid #F2F4F6">
 <a href="index.html" style="display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 20px">
-<img src="assets/logo.png" alt="만만마켓" style="height: 32px; width: auto; display: block"></a>
+<img src="assets/logo.png" alt="만만마켓" style="height: 42px; width: auto; display: block"></a>
 <a href="index.html" style="display: flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 10px; background: #F2F4F6; font-size: 14px; font-weight: 700">
 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"></path></svg>만만마켓 소개로</a>
 </header>
@@ -52,10 +52,11 @@ a{color:#191F28;text-decoration:none}a:hover{color:#000}
 </section>
 
 <div style="display: flex; flex-direction: column; gap: 16px; padding: 24px; border-radius: 24px; background: #F9FAFB">
-<label for="st-q" style="font-size: 15px; font-weight: 700">지점명이나 동네로 검색</label>
+<label for="st-q" style="font-size: 15px; font-weight: 700">동네나 지점명으로 검색</label>
+<p style="margin: -8px 0 0; font-size: 14px; color: #6B7684">동네 이름을 입력하면 그 위치에서 가까운 매장 순으로 보여 드려요.</p>
 <div style="position: relative">
 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B7684" stroke-width="2" style="position: absolute; left: 18px; top: 50%; transform: translateY(-50%)"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
-<input id="st-q" class="st-input" type="search" placeholder="예: 마포, 송파, 수지" style="width: 100%; box-sizing: border-box; height: 56px; padding: 0 18px 0 50px; border-radius: 14px; border: 1px solid #E5E8EB; background: #FFFFFF; font-size: 17px; font-family: inherit; color: #191F28">
+<input id="st-q" class="st-input" type="search" placeholder="예: 망원동, 잠실동, 수지구 풍덕천동" style="width: 100%; box-sizing: border-box; height: 56px; padding: 0 18px 0 50px; border-radius: 14px; border: 1px solid #E5E8EB; background: #FFFFFF; font-size: 17px; font-family: inherit; color: #191F28">
 </div>
 <div role="group" aria-label="지역 선택" style="display: flex; flex-wrap: wrap; gap: 8px">
 <span id="st-tabs" style="display: contents"></span>
@@ -136,7 +137,8 @@ function esc(v){return String(v).replace(/[&<>"]/g,function(c){return {'&':'&amp
   var base='height: 44px; padding: 0 18px; border-radius: 999px; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer; ';
   function render(){
     var qq=q.replace(/\s+/g,'');
-    var rows=MM_STORES.filter(function(s){return (region==='전체'||s.sido===region)&&(!qq||s.hay.indexOf(qq)>-1);});
+    var byPlace=me&&me.src==='q';
+    var rows=MM_STORES.filter(function(s){return (region==='전체'||s.sido===region)&&(byPlace||!qq||s.hay.indexOf(qq)>-1);});
     rows.forEach(function(s){s.dist=(me&&s.ll)?km(me,s.ll):null;});
     if(me){rows.sort(function(a,b){return (a.dist==null)-(b.dist==null)||(a.dist||0)-(b.dist||0);});}
     var nearI=me&&rows.length&&rows[0].dist!=null?rows[0].i:-1;
@@ -144,9 +146,9 @@ function esc(v){return String(v).replace(/[&<>"]/g,function(c){return {'&':'&amp
       var n=l==='전체'?MM_STORES.length:MM_STORES.filter(function(s){return s.sido===l;}).length,on=l===region;
       return '<button type="button" data-r="'+l+'" aria-pressed="'+on+'" style="'+base+(on?'border: 0; background: #191F28; color: #FFFFFF':'border: 1px solid #E5E8EB; background: #FFFFFF; color: #333D4B')+'">'+l+' '+n+'</button>';
     }).join('');
-    count.textContent=region+' '+rows.length+'개 지점'+(me?' · 가까운 순':'');
+    count.textContent=region+' '+rows.length+'개 지점'+(me?' · '+me.label+'에서 가까운 순':'');
     list.innerHTML=rows.map(function(s){return `<li id="store-${s.i}" class="st-card${s.i===hlI?' hl':''}" style="display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: 20px; border: 1px solid ${s.i===nearI?'#F04452':'#E5E8EB'}; background: #FFFFFF">
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px">${s.i===nearI?'<span style="padding: 5px 10px; border-radius: 999px; background: #FFEEEE; font-size: 13px; font-weight: 700; color: #D22030">가장 가까운 지점</span>':''}<span style="padding: 5px 10px; border-radius: 999px; background: #F2F4F6; font-size: 13px; font-weight: 500; color: #4E5968">${esc(s.area)}</span>${s.dist!=null?`<span style="padding: 5px 10px; border-radius: 999px; background: #EEF3FF; font-size: 13px; font-weight: 700; color: #31529F">내 위치에서 ${fmt(s.dist)}</span>`:''}</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px">${s.i===nearI?'<span style="padding: 5px 10px; border-radius: 999px; background: #FFEEEE; font-size: 13px; font-weight: 700; color: #D22030">가장 가까운 지점</span>':''}<span style="padding: 5px 10px; border-radius: 999px; background: #F2F4F6; font-size: 13px; font-weight: 500; color: #4E5968">${esc(s.area)}</span>${s.dist!=null?`<span style="padding: 5px 10px; border-radius: 999px; background: #EEF3FF; font-size: 13px; font-weight: 700; color: #31529F">${esc(me.label)}에서 ${fmt(s.dist)}</span>`:''}</div>
 <strong style="font-size: 20px; line-height: 1.4">${esc(s.name)}</strong>
 <p style="margin: 0; flex-grow: 1; font-size: 15px; line-height: 1.55; color: #4E5968">${esc(s.addr)}</p>
 <a href="${esc(s.href)}" target="_blank" rel="noopener" aria-label="${esc(s.aria)}" style="margin-top: 6px; display: flex; align-items: center; justify-content: center; gap: 8px; height: 48px; border-radius: 12px; background: #FEE500; color: #191919; font-size: 15px; font-weight: 700">
@@ -168,7 +170,7 @@ function esc(v){return String(v).replace(/[&<>"]/g,function(c){return {'&':'&amp
   function addPin(s){
     var m=new naver.maps.Marker({map:map,position:new naver.maps.LatLng(s.ll.lat,s.ll.lng),title:s.name,icon:{content:'<div class="st-pin"></div>',anchor:new naver.maps.Point(15,30)}});
     naver.maps.Event.addListener(m,'click',function(){
-      iw.setContent('<div class="st-iw"><strong>'+esc(s.name)+'</strong>'+esc(s.raw)+(s.dist!=null?'<br>내 위치에서 '+fmt(s.dist):'')+'<br><a href="'+esc(s.href)+'" target="_blank" rel="noopener">카카오톡방 입장</a></div>');
+      iw.setContent('<div class="st-iw"><strong>'+esc(s.name)+'</strong>'+esc(s.raw)+(s.dist!=null?'<br>'+esc(me.label)+'에서 '+fmt(s.dist):'')+'<br><a href="'+esc(s.href)+'" target="_blank" rel="noopener">카카오톡방 입장</a></div>');
       iw.open(map,m);
       if(region!=='전체'||q){region='전체';q='';input.value='';render();}
       focusStore(s.i);
@@ -200,18 +202,40 @@ function esc(v){return String(v).replace(/[&<>"]/g,function(c){return {'&':'&amp
     naver.maps.Event.addListener(map,'click',function(){iw.close();});
     var tries=0;(function waitGeo(){if(naver.maps.Service&&naver.maps.Service.geocode){geocodeAll();}else if(tries++<100){setTimeout(waitGeo,100);}else{say('지점 위치를 불러오지 못했어요. 아래 목록에서 찾아 주세요.');}})();
   }
+  var originMarker=null;
+  function showOrigin(kind){
+    var ll=new naver.maps.LatLng(me.lat,me.lng);
+    if(meMarker)meMarker.setMap(null);
+    meMarker=new naver.maps.Marker({map:map,position:ll,zIndex:200,title:me.label,icon:{content:'<div class="st-me"></div>',anchor:new naver.maps.Point(9,9)}});
+    render();
+    var near=MM_STORES.filter(function(s){return s.dist!=null;}).sort(function(a,b){return a.dist-b.dist;});
+    if(near.length){fitTo([ll].concat(near.slice(0,3).map(function(s){return pins[s.i].getPosition();})));say((kind==='q'?'\''+me.label+'\' 기준 ':'')+'가장 가까운 지점은 '+near[0].name+' ('+fmt(near[0].dist)+')이에요.');}
+    else{map.setCenter(ll);say('지점 위치를 불러오는 중이에요. 잠시 후 다시 시도해 주세요.');}
+  }
+  /* ---------- 동네 검색: 입력한 위치 기준 거리순 ---------- */
+  var qTimer=null,qSeq=0;
+  function placeSearch(text){
+    var t=text.trim(),seq=++qSeq;
+    if(!t||!window.naver||!naver.maps||!naver.maps.Service||!naver.maps.Service.geocode){if(me&&me.src==='q'){me=null;if(meMarker){meMarker.setMap(null);meMarker=null;}say('');}render();return;}
+    var tries=[t];if(!/(동|읍|면|리|구|시|군|로|길|역)$/.test(t))tries.push(t+'동');
+    (function attempt(k){
+      if(k>=tries.length){if(seq!==qSeq)return;if(me&&me.src==='q'){me=null;if(meMarker){meMarker.setMap(null);meMarker=null;}}say('\''+t+'\' 위치를 찾지 못해서 지점 이름으로 검색했어요.');render();return;}
+      naver.maps.Service.geocode({query:tries[k]},function(status,res){
+        if(seq!==qSeq)return;
+        var a=status===naver.maps.Service.Status.OK&&res&&res.v2&&res.v2.addresses&&res.v2.addresses[0];
+        if(!a){attempt(k+1);return;}
+        me={lat:+a.y,lng:+a.x,label:t,src:'q'};region='전체';
+        showOrigin('q');
+      });
+    })(0);
+  }
   document.getElementById('st-locate').addEventListener('click',function(){
     if(!navigator.geolocation){say('이 브라우저에서는 위치 확인을 지원하지 않아요. 검색으로 찾아 주세요.');return;}
     say('내 위치를 확인하고 있어요…');
     navigator.geolocation.getCurrentPosition(function(pos){
-      me={lat:pos.coords.latitude,lng:pos.coords.longitude};
-      region='전체';q='';input.value='';
-      var ll=new naver.maps.LatLng(me.lat,me.lng);
-      if(meMarker)meMarker.setPosition(ll);else meMarker=new naver.maps.Marker({map:map,position:ll,zIndex:200,title:'내 위치',icon:{content:'<div class="st-me"></div>',anchor:new naver.maps.Point(9,9)}});
-      render();
-      var near=MM_STORES.filter(function(s){return s.dist!=null;}).sort(function(a,b){return a.dist-b.dist;});
-      if(near.length){fitTo([ll].concat(near.slice(0,3).map(function(s){return pins[s.i].getPosition();})));say('가장 가까운 지점은 '+near[0].name+' ('+fmt(near[0].dist)+')이에요.');}
-      else{map.setCenter(ll);say('지점 위치를 불러오는 중이에요. 잠시 후 다시 눌러 주세요.');}
+      me={lat:pos.coords.latitude,lng:pos.coords.longitude,label:'내 위치',src:'gps'};
+      region='전체';q='';input.value='';qSeq++;
+      showOrigin('gps');
     },function(err){
       say(err.code===1?'위치 권한이 꺼져 있어요. 브라우저 설정에서 위치 접근을 허용하거나, 아래 검색으로 찾아 주세요.':'위치를 확인하지 못했어요. 잠시 후 다시 시도하거나 아래 검색으로 찾아 주세요.');
     },{enableHighAccuracy:false,timeout:10000,maximumAge:300000});
@@ -224,8 +248,9 @@ function esc(v){return String(v).replace(/[&<>"]/g,function(c){return {'&':'&amp
     document.head.appendChild(sc);
   }
   tabsEl.addEventListener('click',function(e){var b=e.target.closest('button[data-r]');if(b){region=b.getAttribute('data-r');render();}});
-  input.addEventListener('input',function(){q=input.value;render();});
-  document.getElementById('st-reset').addEventListener('click',function(){q='';input.value='';region='전체';render();});
+  input.addEventListener('input',function(){q=input.value;clearTimeout(qTimer);if(!(me&&me.src==='q'))render();qTimer=setTimeout(function(){placeSearch(input.value);},600);});
+  input.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();clearTimeout(qTimer);placeSearch(input.value);}});
+  document.getElementById('st-reset').addEventListener('click',function(){q='';input.value='';region='전체';if(me&&me.src==='q'){me=null;if(meMarker){meMarker.setMap(null);meMarker=null;}say('');}render();});
   render();
 })();
 </script>

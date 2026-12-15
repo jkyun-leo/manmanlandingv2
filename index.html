@@ -27,11 +27,16 @@ a{color:#191F28;text-decoration:none}a:hover{color:#000}
 html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 .mm-scroll{overflow-x:hidden !important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 #s1,#s2,#s7,#st1,#st2,#st3,#st4{scroll-snap-stop:always}
+.mm-car{-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mm-car-track{animation:mmCar 28s linear infinite;padding-right:64px}
+.mm-car:hover .mm-car-track{animation-play-state:paused}
+@keyframes mmCar{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.mm-car-track{animation:none}}
 @media (max-width:760px){
 .mm-nav,.mm-ind{display:none !important}
 .mm-root{height:100vh !important;height:100dvh !important;min-height:0 !important}
 .mm-head{padding:12px 20px !important;background:#FFFFFF !important}
-.mm-logo{height:24px !important}
+.mm-logo{height:30px !important}
 .mm-biz{padding:8px 12px !important;font-size:13px !important}
 .mm-sec{padding:84px 20px 24px !important;justify-content:flex-start !important}
 .mm-hero{align-items:stretch !important}
@@ -44,7 +49,8 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 .mm-sec a{font-size:15px !important}
 .mm-prow{flex-wrap:wrap !important;gap:10px !important;padding-top:8px !important}
 .mm-prow{flex-wrap:nowrap !important}
-.mm-prow img{height:auto !important;width:15vw !important;max-width:72px}
+.mm-car img{height:96px !important}
+.mm-car-track{gap:32px !important;padding-right:32px}
 #s2,#s7{justify-content:center !important}
 .mm-sticky{padding:76px 20px 16px !important;align-items:flex-start !important}
 .mm-stepswrap{flex-direction:column-reverse !important;flex-wrap:nowrap !important;align-items:stretch !important;gap:8px !important}
@@ -66,7 +72,7 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 <div class="mm-root" style="position: relative; height: 100vh; min-height: 560px; overflow: hidden; background: #FFFFFF; color: #191F28; font-family: 'Noto Sans KR', system-ui, sans-serif; word-break: keep-all">
 
 <header class="mm-head" style="position: absolute; top: 0; left: 0; right: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 18px 6vw; background: rgba(255,255,255,0.92); backdrop-filter: blur(8px)">
-<a href="#s1" style="display: flex; align-items: center"><img src="assets/logo.png" alt="만만마켓" class="mm-logo" style="height: 32px; width: auto; display: block"></a>
+<a href="#s1" style="display: flex; align-items: center"><img src="assets/logo.png" alt="만만마켓" class="mm-logo" style="height: 42px; width: auto; display: block"></a>
 <nav class="mm-nav" style="display: flex; gap: 36px; font-size: 15px; font-weight: 500">
 <a href="#s2">만만마켓 소개</a><a href="#st1">공구 이용 방법</a><a href="stores.html">지점 찾기</a>
 </nav>
@@ -89,9 +95,9 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 <section id="s1" class="mm-sec mm-hero" style="height: 100%; scroll-snap-align: start; box-sizing: border-box; padding: 96px 6vw 40px; display: flex; align-items: center; justify-content: center">
 <div class="mm-heroin" style="width: 100%; max-width: 1200px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
 <div class="mm-herotext" style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
-<span style="align-self: flex-start; padding: 8px 14px; border-radius: 999px; background: #FFF1E8; color: #C2410C; font-size: 15px; font-weight: 700">No.1 공구 마켓 만만 마켓</span>
+<span style="align-self: flex-start; padding: 8px 14px; border-radius: 999px; background: #FFF1E8; color: #C2410C; font-size: 15px; font-weight: 700">No.1 공구 마켓 만만마켓</span>
 <h1 class="mm-h1" style="margin: 0; font-size: 64px; line-height: 1.25; font-weight: 800; letter-spacing: -0.02em">만족스러운 제품을<br>만만한 가격에!</h1>
-<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #4E5968">카톡으로 주문하고 집 앞에서 픽업하는<br>우리 동네 공구 마켓, 만만 마켓</p>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #4E5968">카톡으로 주문하고 집 앞에서 픽업하는<br>우리 동네 공구 마켓, 만만마켓</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px">
 <a href="#st1" style="padding: 16px 24px; border-radius: 14px; background: #191F28; color: #FFFFFF; font-size: 16px; font-weight: 700">공구는 어떻게 하나요?</a>
 </div>
@@ -104,13 +110,7 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 <p style="margin: 0; font-size: 17px; font-weight: 700; color: #6B7684">공구 마켓이 뭐에요?</p>
 <h2 class="mm-h1" style="margin: 0; font-size: 64px; line-height: 1.25; font-weight: 800; letter-spacing: -0.02em">같이 사면<br>더 만만해지는 가격</h2>
 <p style="margin: 0; max-width: 680px; font-size: 19px; line-height: 1.6; color: #4E5968">식재료부터 밀키트, 반찬, 생활 용품까지.<br>매일 매일 올라오는 다양한 공구 상품을 최소 주문 개수나 금액 제한 없이 특가로 구매해요.<br>주문한 상품은 우리 집 앞 만만마켓 매장에서 픽업해요.</p>
-<div aria-hidden="true" class="mm-prow" style="width: 100%; max-width: 1100px; display: flex; justify-content: center; align-items: flex-end; gap: 2vw; padding-top: 16px">
-<img src="assets/tteok.webp" alt="" style="height: min(22vh, 200px); width: auto; display: block">
-<img src="assets/muscat.webp" alt="" style="height: min(22vh, 200px); width: auto; display: block">
-<img src="assets/galbi.webp" alt="" style="height: min(22vh, 200px); width: auto; display: block">
-<img src="assets/mango.webp" alt="" style="height: min(22vh, 200px); width: auto; display: block">
-<img src="assets/vest.webp" alt="" style="height: min(22vh, 200px); width: auto; display: block">
-</div>
+<div class="mm-car" aria-hidden="true" style="width: 100vw; max-width: 1400px; overflow: hidden; padding-top: 16px"><div class="mm-car-track" style="display: flex; width: max-content; gap: 64px; align-items: flex-end"><img src="assets/tteok.webp" alt="" style="height: min(22vh, 200px); width: auto; flex: 0 0 auto; display: block"><img src="assets/muscat.webp" alt="" style="height: min(22vh, 200px); width: auto; flex: 0 0 auto; display: block"><img src="assets/galbi.webp" alt="" style="height: min(22vh, 200px); width: auto; flex: 0 0 auto; display: block"><img src="assets/mango.webp" alt="" style="height: min(22vh, 200px); width: auto; flex: 0 0 auto; display: block"><img src="assets/vest.webp" alt="" style="height: min(22vh, 200px); width: auto; flex: 0 0 auto; display: block"><img src="assets/tteok.webp" alt="" style="height: min(22vh, 200px); width: auto; flex: 0 0 auto; display: block"><img src="assets/muscat.webp" alt="" style="height: min(22vh, 200px); width: auto; flex: 0 0 auto; display: block"><img src="assets/galbi.webp" alt="" style="height: min(22vh, 200px); width: auto; flex: 0 0 auto; display: block"><img src="assets/mango.webp" alt="" style="height: min(22vh, 200px); width: auto; flex: 0 0 auto; display: block"><img src="assets/vest.webp" alt="" style="height: min(22vh, 200px); width: auto; flex: 0 0 auto; display: block"></div></div>
 </section>
 
 <div style="position: relative; height: 400%">
@@ -142,8 +142,8 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 <div class="mm-step" data-label="망사 포장재를 씌운 노란 망고와 애플망고" style="border-top: 1px solid #E5E8EB; padding: 18px 0">
 <a class="mm-step-title" href="#st4">STEP 4  백화점 식품관 과일을 집 앞에서, 언제든지</a>
 <div class="mm-step-body"><p style="margin: 10px 0 0; font-size: 17px; line-height: 1.65; color: #4E5968; white-space: pre-line">늘 미리 주문하지 않아도 괜찮아요.
-만만마켓 매장에는 백화점 식품관에 유통되는 최상급 과일과
-각종 식품들이 항상 준비되어 있어요.</p></div>
+만만마켓 매장에는 공구 상품 뿐만 아니라 상시 판매 품목도 준비되어 있어요.
+백화점 식품관에 유통되는 최상급 과일과 각종 식품들을 만나보세요.</p></div>
 </div>
 
 <div style="border-top: 1px solid #E5E8EB"></div>
