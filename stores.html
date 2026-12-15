@@ -172,8 +172,6 @@ function esc(v){return String(v).replace(/[&<>"]/g,function(c){return {'&':'&amp
     naver.maps.Event.addListener(m,'click',function(){
       iw.setContent('<div class="st-iw"><strong>'+esc(s.name)+'</strong>'+esc(s.raw)+(s.dist!=null?'<br>'+esc(me.label)+'에서 '+fmt(s.dist):'')+'<br><a href="'+esc(s.href)+'" target="_blank" rel="noopener">카카오톡방 입장</a></div>');
       iw.open(map,m);
-      if(region!=='전체'||q){region='전체';q='';input.value='';render();}
-      focusStore(s.i);
     });
     pins[s.i]=m;
   }
