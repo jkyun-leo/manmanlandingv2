@@ -1,5 +1,9 @@
 {
   "cleanUrls": true,
+  "rewrites": [
+    { "source": "/:slug(q-[a-z0-9-]+)", "destination": "/" },
+    { "source": "/:slug(go-[a-z0-9-]+)", "destination": "/go" }
+  ],
   "headers": [
     { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
   ]
