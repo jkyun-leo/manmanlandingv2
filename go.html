@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>만만마켓 카카오톡방으로 이동 중</title>
+<link rel="icon" href="/assets/logo.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+</head>
+<body style="margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; align-items: center; justify-content: center; background: #FFFFFF; color: #191F28; font-family: 'Pretendard Variable', Pretendard, system-ui, sans-serif; word-break: keep-all">
+<main style="display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 24px; text-align: center">
+<img src="/assets/logo.png" alt="만만마켓" style="height: 40px; width: auto">
+<p id="msg" style="margin: 0; font-size: 17px; font-weight: 700">카카오톡방으로 이동하고 있어요</p>
+<a id="link" href="/stores" style="padding: 14px 22px; border-radius: 14px; background: #FEE500; color: #191919; font-size: 15px; font-weight: 700; text-decoration: none">바로 이동하기</a>
+</main>
+<script src="/stores-data.js"></script>
+<script src="/campaigns.js"></script>
+<script>
+(function(){
+  /* /go-캠페인 또는 /go?c=카톡방코드 → 방문 기록(Vercel Analytics) 후 해당 지점 카톡방으로 이동.
+     목록(stores-data.js)에 있는 카톡방 코드로만 이동합니다. */
+  var slug=location.pathname.replace(/^\/+|\/+$/g,''),C=window.MM_CAMPAIGNS||{},code='';
+  if(slug.indexOf('go-')===0){var k='q-'+slug.slice(3);if(Object.prototype.hasOwnProperty.call(C,k))code=C[k].store;}
+  if(!code)code=new URLSearchParams(location.search).get('c')||'';
+  var ok=false;
+  (window.MM_STORE_DATA||'').split('\n').forEach(function(l){if(l.split('|')[4]===code)ok=true;});
+  var link=document.getElementById('link');
+  if(!ok){document.getElementById('msg').textContent='연결할 카카오톡방을 찾지 못했어요';link.textContent='가까운 지점 찾기';return;}
+  var url='https://open.kakao.com/o/'+code,done=false;
+  link.href=url;
+  function go(){if(done)return;done=true;location.replace(url);}
+  var s=document.createElement('script');s.src='/_vercel/insights/script.js';
+  s.onload=function(){setTimeout(go,400);};s.onerror=go;
+  document.head.appendChild(s);
+  setTimeout(go,1500);
+})();
+</script>
+</body>
+</html>

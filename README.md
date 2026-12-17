@@ -17,5 +17,11 @@
     npx vercel --prod # 실제 배포
 
 ## 수정할 때
-- 지점 목록: `stores.html` 안의 `MM_STORES` 목록 (한 줄에 `시도|구|지점명|주소|카카오 오픈채팅 코드`)
+- 지점 목록: `stores-data.js` (stores.html·index.html 공용) (한 줄에 `시도|구|지점명|주소|카카오 오픈채팅 코드`)
 - 가맹 문의 링크: `index.html`의 `https://biz.manmanmarket.com/`
+
+## QR·광고 캠페인 (지점 바로 입장 카드)
+- `campaigns.js`에 `'q-이름': {store:'카톡방코드'}` 한 줄을 추가하면 `https://manmanlandingv2.vercel.app/q-이름` 주소가 생깁니다.
+- 이 주소로 들어오면 랜딩 첫 화면에 해당 지점의 "카카오톡방 바로 입장" 카드가 뜹니다. (`/?store=카톡방코드`도 같은 카드가 뜸)
+- 입장 버튼은 `/go-이름` 페이지를 거쳐 카톡방으로 이동합니다.
+- Vercel → 프로젝트 → Analytics에서 Web Analytics를 켜면, `/q-이름` 방문 수 = QR 유입 수, `/go-이름` 방문 수 = 카톡방 입장 클릭 수로 볼 수 있습니다.

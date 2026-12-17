@@ -67,7 +67,14 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 .mm-step-title{font-size:16px !important}
 .mm-step p{font-size:13px !important}
 }
+.mm-sc{position:fixed;left:50%;bottom:24px;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;width:min(440px,calc(100% - 32px));box-sizing:border-box;padding:22px 22px 20px;border-radius:20px;background:#FFFFFF;box-shadow:0 12px 40px rgba(25,31,40,.18),0 0 0 1px rgba(25,31,40,.06);display:flex;flex-direction:column;gap:6px;animation:mmUp .4s ease both}
+.mm-sc[hidden]{display:none}
+@keyframes mmUp{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
+@media (prefers-reduced-motion:reduce){.mm-sc{animation:none}}
+@media (max-width:760px){.mm-sc{bottom:16px;bottom:calc(16px + env(safe-area-inset-bottom));padding:18px 18px 16px}}
 </style>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <div class="mm-root" style="position: relative; height: 100vh; min-height: 560px; overflow: hidden; background: #FFFFFF; color: #191F28; font-family: 'Pretendard Variable', Pretendard, system-ui, sans-serif; word-break: keep-all">
@@ -189,6 +196,38 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
   sc.addEventListener('scroll',update,{passive:true});
   window.addEventListener('resize',function(){cur=-1;update();});
   update();
+})();
+</script>
+<aside id="mm-sc" class="mm-sc" hidden aria-labelledby="mm-sc-name" style="font-family: 'Pretendard Variable', Pretendard, system-ui, sans-serif; color: #191F28; word-break: keep-all">
+<button type="button" id="mm-sc-x" aria-label="닫기" style="position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; border: 0; border-radius: 50%; background: #F2F4F6; color: #4E5968; font-size: 18px; line-height: 1; cursor: pointer">&times;</button>
+<span style="align-self: flex-start; padding: 5px 10px; border-radius: 999px; background: #EEF3FF; color: #31529F; font-size: 13px; font-weight: 700">우리 동네 만만마켓</span>
+<strong id="mm-sc-name" style="margin-top: 4px; padding-right: 36px; font-size: 21px; line-height: 1.35; font-weight: 800"></strong>
+<p id="mm-sc-addr" style="margin: 0; font-size: 14px; line-height: 1.5; color: #6B7684"></p>
+<a id="mm-sc-go" href="#" style="margin-top: 10px; display: flex; align-items: center; justify-content: center; gap: 8px; height: 54px; border-radius: 14px; background: #FEE500; color: #191919; font-size: 17px; font-weight: 800">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="#191919"><path d="M12 4C6.9 4 3 7.1 3 11c0 2.5 1.6 4.6 4.1 5.9l-.9 3.3c-.1.3.3.6.6.4l3.9-2.6c.4 0 .8.1 1.3.1 5.1 0 9-3.1 9-7s-3.9-7.1-9-7.1z"></path></svg>
+카카오톡방 바로 입장</a>
+<p style="margin: 2px 0 0; font-size: 13px; line-height: 1.5; color: #8B95A1; text-align: center">카톡방에서 매일 열리는 공구 소식을 받아 보세요</p>
+</aside>
+<script src="/stores-data.js"></script>
+<script src="/campaigns.js"></script>
+<script>
+(function(){
+  /* 주소가 /q-캠페인 이거나 ?store=카톡방코드 이면 해당 지점 카톡방 바로 입장 카드를 띄웁니다 */
+  var C=window.MM_CAMPAIGNS||{},slug=location.pathname.replace(/^\/+|\/+$/g,'');
+  var camp=Object.prototype.hasOwnProperty.call(C,slug)?C[slug]:null;
+  var code=camp?camp.store:(new URLSearchParams(location.search).get('store')||'');
+  if(!code||!window.MM_STORE_DATA)return;
+  var st=null;
+  window.MM_STORE_DATA.split('\n').forEach(function(l){var p=l.split('|');if(p[4]===code)st=p;});
+  if(!st)return;
+  var card=document.getElementById('mm-sc');
+  document.getElementById('mm-sc-name').textContent='만만마켓 '+st[2];
+  document.getElementById('mm-sc-addr').textContent=st[3]||'';
+  var go=document.getElementById('mm-sc-go');
+  go.href=camp?'/go-'+slug.slice(2):'/go?c='+encodeURIComponent(code);
+  go.setAttribute('aria-label','만만마켓 '+st[2]+' 카카오톡방 입장');
+  document.getElementById('mm-sc-x').addEventListener('click',function(){card.hidden=true;});
+  card.hidden=false;
 })();
 </script>
 </body>
